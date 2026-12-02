@@ -11,7 +11,11 @@
     if (themeToggle) {
       const isLight = theme === "light";
       themeToggle.setAttribute("aria-pressed", String(isLight));
-      themeToggle.textContent = isLight ? "Use dark theme" : "Use light theme";
+      if (themeToggle.hasAttribute("data-icon-toggle")) {
+        themeToggle.setAttribute("aria-label", isLight ? "Switch to dark theme" : "Switch to light theme");
+      } else {
+        themeToggle.textContent = isLight ? "Use dark theme" : "Use light theme";
+      }
     }
   }
 
@@ -47,4 +51,12 @@
 
   const year = document.querySelector("[data-current-year]");
   if (year) year.textContent = String(new Date().getFullYear());
+
+  const backToTop = document.querySelector(".back-to-top");
+  if (backToTop) {
+    const toggleBackToTop = () => backToTop.classList.toggle("is-visible", window.scrollY > 400);
+    window.addEventListener("scroll", toggleBackToTop, { passive: true });
+    toggleBackToTop();
+    backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  }
 })();
